@@ -8,7 +8,7 @@ import type { Pair } from "../types";
 export async function getCryptos() {
   const URL = "https://data-api.coindesk.com/asset/v1/top/list";
   const { data } = await axios(URL, {
-    params: { page: 1, page_size: 20 },
+    params: { page: 1, page_size: 20, api_key: import.meta.env.VITE_API_KEY },
   });
   const result = CryptoResponseSchema.safeParse(data);
   if (result.success) {
